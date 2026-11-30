@@ -876,7 +876,12 @@ function reviewerEligible(email, target){
   if(tix.some(b=>b.name)) return true;
   return false;
 }
-function ratingLine(target){ const st=ratingStats(target); return '<p class="sub" style="margin:6px 0">'+st.label+'</p>'; }
+function ratingLine(target){
+  const st=ratingStats(target);
+  const reviewUrl = '#/reviews?target=' + encodeURIComponent(target);
+  return '<p class="sub" style="margin:6px 0">' + esc(st.label) + '</p>' +
+    '<a class="sub" style="display:inline-block;margin:0 0 8px;text-decoration:underline" href="' + reviewUrl + '">Write a review</a>';
+}
 function listingCta(r){
   if(r.cta) return r.cta;
   if(r.kind==='event'||r.cat==='events') return 'View Event';
@@ -1012,6 +1017,7 @@ document.getElementById('events').innerHTML = `<div class="events-page">
           <span>Inspired Music Centre, Njoro, Kenya</span>
         </div>
         <p>Gather, listen, and stand for peace. Thank you to everyone who attended, performed, supported, and helped make The Peace Concert Season 2 possible.</p>
+        <p style="margin-top:18px"><a class="btn btn-p" href="#/reviews?target=The%20Peace%20Concert%20Season%202">Share your concert experience</a></p>
       </div>
     </article>
   </div>
@@ -1965,6 +1971,12 @@ function renderReviewsPage(){
   </div>`;
 
   const f=document.getElementById('revForm');
+  // Preselect the service or event when a visitor follows a targeted review link.
+  const requestedTarget = new URLSearchParams((location.hash.split('?')[1] || '')).get('target');
+  const targetSelect = document.getElementById('rvTarget');
+  if(requestedTarget && Array.from(targetSelect.options).some(o => o.value === requestedTarget)){
+    targetSelect.value = requestedTarget;
+  }
 
   f.onsubmit=async e=>{
     e.preventDefault();
