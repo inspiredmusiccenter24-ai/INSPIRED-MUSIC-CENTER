@@ -362,9 +362,18 @@ table.prod th,table.prod td{padding:12px;text-align:left;border-bottom:1px solid
 
     <div class="wrap sec" style="padding-top:0">
       <h2>Discover Something Inspiring</h2>
-      <p class="sub">Genuine INSPIRED MUSIC CENTRE listings. Independent products appear after creators publish.</p>
-      <div class="grid3" id="trending"></div>
-      <a class="btn btn-g" href="#/explore" style="margin-top:16px">View All Products</a>
+      <p class="sub">Explore upcoming events and experiences organised by Inspired Music Centre.</p>
+      <article class="card" style="max-width:760px;overflow:hidden">
+        <div style="padding:30px 28px;background:linear-gradient(120deg,rgba(212,175,55,.18),rgba(47,93,80,.10));border-bottom:1px solid var(--line)">
+          <span class="badge">Events &amp; Experiences</span>
+          <h3 style="font-family:var(--serif);font-size:clamp(25px,4vw,34px);margin:14px 0 8px">Inspired Music Centre – 2027 Events</h3>
+          <p style="max-width:590px;margin:0;color:var(--ink2)">Explore our exciting 2027 programme featuring auditions, concerts, karaoke, excursions and cultural experiences.</p>
+        </div>
+        <div class="cbody" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+          <strong>8 Events Planned</strong>
+          <a class="btn btn-p" href="#/events">Explore 2027 Events</a>
+        </div>
+      </article>
     </div>
 
     <div class="wrap sec" style="padding-top:0">
@@ -615,7 +624,6 @@ const CATS = [
   ['digital','Digital Products','#202020']
 ];
 const IMC_LISTINGS = [
-  {cat:'events', type:'Events & Experiences', title:'The Peace Concert Season 2', creator:'Inspired Music Centre', price:'From KSh 300', img:'./peace-concert.jpeg', alt:'The Peace Concert Season 2 poster', href:'#/events', cta:'View Event', group:'events', fit:'contain'},
   {cat:'digital', type:'Merchandise', title:'IMC custom hoodie', creator:'Inspired Music Centre', price:'KSh 2,500', img:'./merch-hoodie.jpeg', alt:'IMC custom hoodie with centre artwork', href:'#/payments', cta:'View Details', group:'merch', fit:'contain'},
   {cat:'digital', type:'Merchandise', title:'IMC custom T-shirt', creator:'Inspired Music Centre', price:'KSh 1,000', img:'./merch-tshirt.jpeg', alt:'IMC custom T-shirt design', href:'#/payments', cta:'View Details', group:'merch', fit:'contain'},
   {cat:'digital', type:'Merchandise', title:'Hoodie showcase', creator:'Inspired Music Centre', price:'KSh 2,500', img:'./merch-hoodie-showcase.png', alt:'Inspired Music Centre hoodie showcase', href:'#/payments', cta:'View Details', group:'merch', fit:'contain'},
@@ -652,7 +660,8 @@ function workCard(w){
   </article>`;
 }
 
-document.getElementById('trending').innerHTML = IMC_LISTINGS.slice(0,6).map(w => imcCard({
+const trendingEl = document.getElementById('trending');
+if (trendingEl) trendingEl.innerHTML = IMC_LISTINGS.slice(0,6).map(w => imcCard({
   ...w,
   href: w.type === 'Merchandise'
     ? '#/merchandise-order?product=' + encodeURIComponent(w.title)
