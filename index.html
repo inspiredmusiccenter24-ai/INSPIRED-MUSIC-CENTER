@@ -273,17 +273,6 @@ table.prod th,table.prod td{padding:12px;text-align:left;border-bottom:1px solid
   .hero-mosaic{height:200px;grid-template-rows:95px 95px}
   .grid4,.grid3,.steps,.fgrid,.promo,.grid5{grid-template-columns:1fr}
 }
-
-/* IMC homepage promotional video */
-.imc-advert{padding-top:10px;padding-bottom:30px}
-.imc-advert-panel{position:relative;overflow:hidden;border-radius:22px;background:#171717;box-shadow:var(--shadow);isolation:isolate}
-.imc-advert-panel video{display:block;width:100%;max-height:560px;aspect-ratio:16/9;object-fit:cover;background:#111}
-.imc-advert-copy{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;padding:22px 26px;background:linear-gradient(110deg,#202020,#343027);color:#fff}
-.imc-advert-copy h2{font-family:var(--serif);font-size:clamp(24px,3vw,36px);line-height:1.15;color:#f6d94f}
-.imc-advert-copy p{margin-top:6px;color:rgba(255,255,255,.82);max-width:650px}
-.imc-advert-copy .cta{margin:0}
-@media(max-width:640px){.imc-advert-copy{padding:18px}.imc-advert-panel{border-radius:14px}.imc-advert-panel video{aspect-ratio:16/9}}
-
 </style>
 </head>
 <body>
@@ -359,25 +348,6 @@ table.prod th,table.prod td{padding:12px;text-align:left;border-bottom:1px solid
       </div>
     </div>
 
-    <section class="wrap sec imc-advert" aria-labelledby="imc-advert-title">
-      <div class="imc-advert-panel">
-        <video controls autoplay muted loop playsinline preload="metadata" poster="./imc_ad_preview.png" aria-label="Inspired Music Centre promotional advert">
-          <source src="./inspired_music_center_advert.mp4" type="video/mp4">
-          Your browser does not support HTML video. Please use the video controls or update your browser.
-        </video>
-        <div class="imc-advert-copy">
-          <div>
-            <h2 id="imc-advert-title">Discover Inspired Music Center</h2>
-            <p>Discover. Learn. Create. Inspire. Explore music education, professional recording, creative production, events, and opportunities at IMC.</p>
-          </div>
-          <div class="cta">
-            <a class="btn btn-p" href="#/imc-services">Explore Our Services</a>
-            <a class="btn btn-g" href="#/contact">Contact Us</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <div class="wrap sec" style="padding-top:0">
       <h2>Explore a World of Creativity</h2>
       <p class="sub">Discover inspiring work, talented people, and creative opportunities across different industries.</p>
@@ -425,8 +395,9 @@ table.prod th,table.prod td{padding:12px;text-align:left;border-bottom:1px solid
         <article class="card"><img class="cover" src="./studio.jpeg" alt="Studio used for jingle production"><div class="cbody"><h3>Jingle Production</h3><p>Original musical jingles for brands and campaigns.</p><a class="btn btn-p" href="#/imc-quote?service=jingle">Book Now</a></div></article>
         <article class="card"><img class="cover" src="./article-hands.png" alt="Advert recording"><div class="cbody"><h3>Advert Recording</h3><p>Commercials, announcements, and advertisements.</p><a class="btn btn-p" href="#/imc-quote?service=advert">Book Now</a></div></article>
         <article class="card"><img class="cover" src="./studio-recording.png" alt="Live studio recording at Inspired Music Centre"><div class="cbody"><h3>Bring Your Sound to Life</h3><p>Live studio sessions for vocalists, instrumentalists, and groups.</p><a class="btn btn-p" href="#/imc-quote?service=live">Book a Recording Session</a></div></article>
-        <article class="card"><img class="cover" src="./mobile-studio-recording.png" alt="Portable mobile studio recording setup with microphone, laptop, audio interface, and headphones"><div class="cbody"><h3>Mobile Studio Recording</h3><p>On-location recording for choirs, groups, and events.</p><a class="btn btn-p" href="#/imc-quote?service=mobile">Book Now</a></div></article>
-        <article class="card"><img class="cover" src="./sound-system-hire.jpg" alt="Sound system hire equipment available for hire"><div class="cbody"><h3>Sound System Hire</h3><p>Quality sound equipment for events, gatherings, and performances.</p><a class="btn btn-p" href="#/imc-quote?service=hire">Request a Quote</a></div></article>
+        <article class="card"><img class="cover" src="./building-storefront.png" alt="Mobile studio recording"><div class="cbody"><h3>Mobile Studio Recording</h3><p>On-location recording for choirs, groups, and events.</p><a class="btn btn-p" href="#/imc-quote?service=mobile">Book Now</a></div></article>
+        <article class="card"><img class="cover" src="./sound-system-hire.jpg" alt="Sound system hire equipment available for hire"><div class="cbody"><h3>Sound System Hire</h3>
+        <article class="card"><img class="cover" src="./building-corridor.png" alt="Event sound services"><div class="cbody"><h3>Event Sound Services</h3><p>Setup and support for weddings, concerts, and gatherings.</p><a class="btn btn-p" href="#/imc-quote?service=event">Request a Quote</a></div></article>
       </div>
     </div>
 
@@ -876,12 +847,7 @@ function reviewerEligible(email, target){
   if(tix.some(b=>b.name)) return true;
   return false;
 }
-function ratingLine(target){
-  const st=ratingStats(target);
-  const reviewUrl = '#/reviews?target=' + encodeURIComponent(target);
-  return '<p class="sub" style="margin:6px 0">' + esc(st.label) + '</p>' +
-    '<a class="sub" style="display:inline-block;margin:0 0 8px;text-decoration:underline" href="' + reviewUrl + '">Write a review</a>';
-}
+function ratingLine(target){ const st=ratingStats(target); return '<p class="sub" style="margin:6px 0">'+st.label+'</p>'; }
 function listingCta(r){
   if(r.cta) return r.cta;
   if(r.kind==='event'||r.cat==='events') return 'View Event';
@@ -942,7 +908,7 @@ function marketItems(){
 }));
   const seen=new Set(imc.map(x=>x.title.toLowerCase()));
   const svc=IMC_AUDIO.filter(s=>!seen.has(s.name.toLowerCase())).map(s=>({
-    cat:s.cat, type:s.cat==='events'?'Events & Experiences':(s.id==='lessons'?'Music Education':(s.id==='live'||s.id==='mobile'?'Recording Services':(s.id==='jingle'||s.id==='advert'?'Audio Production':(s.id==='photo'||s.id==='video'?'Photography & Videography':'Creative Services')))),
+    cat:s.cat, type:s.id==='lessons'?'Music Education':(s.id==='live'||s.id==='mobile'?'Recording Services':(s.id==='jingle'||s.id==='advert'?'Audio Production':(s.id==='photo'||s.id==='video'?'Creative Services':'Creative Services'))),
     title:s.name, creator:'Inspired Music Centre', price:'Request a Quote', img:s.img, alt:s.alt, href:'#/imc-quote?service='+s.id,
     quote:s.id==='hire'||s.id==='event'||s.id==='jingle'||s.id==='advert', kind:'service',
     group:s.id==='lessons'?'courses':(s.cat==='events'?'events':(s.cat==='music'?'music':'services')),
@@ -996,32 +962,54 @@ function renderCreatorsDirectory(){
 }
 document.getElementById('categories').innerHTML = `<div class="kicker">Browse</div><h1>Categories</h1><p class="sub">Choose a craft. Each category opens filtered marketplace listings, including eligible creator products.</p><div class="grid4">${CATS.map(([id,n,c])=>{const m=CAT_META[id]||['Browse this category.',''];return `<button class="cat" type="button" style="background:${c}" aria-label="Browse ${n}" onclick="go('/explore?category='+encodeURIComponent('${id}'))">${m[1]}<strong>${n}</strong><em>${m[0]}</em></button>`;}).join('')}</div>`;
 document.getElementById('events').innerHTML = `<div class="events-page">
-  <div class="kicker">Events</div>
+  <div class="kicker">Inspired Music Centre · 2027 Programme</div>
   <h1>Gather, listen, and stand for peace.</h1>
-  <p class="lead" style="max-width:560px">Official IMC listings only. We do not invent extra concerts, venues, or ticket prices.</p>
-  <div class="ev-section" id="upcoming">
-    <h2>Upcoming Events</h2>
-    <div class="ev-empty">No upcoming events are currently announced. Please check back for future IMC events.</div>
-  </div>
-  <div class="ev-section" id="past-events">
-    <h2>Past Events</h2>
-    <p class="sub">A record of events hosted by Inspired Music Centre.</p>
-    <article class="card" style="display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:0;align-items:stretch">
-      <img class="cover" src="./peace-concert.jpeg" alt="The Peace Concert Season 2 poster, held 28 November 2026" style="height:100%;min-height:280px;object-fit:cover;border-radius:0">
-      <div class="cbody" style="padding:28px 24px">
-        <span class="badge">Past Event · Completed</span>
-        <h3 style="font-family:var(--serif);font-size:28px;margin:10px 0 8px">The Peace Concert Season 2</h3>
-        <div class="ev-meta">
-          <span>28 November 2026</span>
-          <span>Theme colour white</span>
-          <span>Inspired Music Centre, Njoro, Kenya</span>
+  <p class="lead" style="max-width:720px">Explore the Inspired Music Centre 2027 programme. Open any event to read its details. Dates and venues marked “To be confirmed” will be updated when officially announced.</p>
+  <div id="events-list-view">
+    <div class="ev-section" id="upcoming">
+      <h2>Upcoming Events · 2027</h2>
+      <div class="grid3" id="imc-2027-event-list"></div>
+    </div>
+    <div class="ev-section" id="past-events">
+      <h2>Past Events</h2>
+      <p class="sub">A record of events hosted by Inspired Music Centre.</p>
+      <article class="card" style="display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:0;align-items:stretch">
+        <img class="cover" src="./peace-concert.jpeg" alt="The Peace Concert Season 2 poster, held 28 November 2026" style="height:100%;min-height:260px;object-fit:contain;background:#171717;border-radius:0">
+        <div class="cbody" style="padding:28px 24px">
+          <span class="badge">Past Event · Completed</span>
+          <h3 style="font-family:var(--serif);font-size:28px;margin:10px 0 8px">The Peace Concert Season 2</h3>
+          <div class="ev-meta"><span>28 November 2026</span><span>Inspired Music Centre, Njoro, Kenya</span></div>
+          <p>Gather, listen, and stand for peace. Thank you to everyone who attended, performed, supported, and helped make the concert possible.</p>
         </div>
-        <p>Gather, listen, and stand for peace. Thank you to everyone who attended, performed, supported, and helped make The Peace Concert Season 2 possible.</p>
-        <p style="margin-top:18px"><a class="btn btn-p" href="#/reviews?target=The%20Peace%20Concert%20Season%202">Share your concert experience</a></p>
-      </div>
-    </article>
+      </article>
+    </div>
   </div>
+  <div id="event-detail-view" style="display:none"></div>
 </div>`;
+
+const IMC_2027_EVENTS = [
+  {id:'auditions-drama-film',title:'Auditions, Drama & Film',date:'January 2027',location:'To be confirmed',description:'An opportunity for interested participants to audition and explore talent in drama and film as part of the Inspired Music Centre 2027 programme.'},
+  {id:'hells-gate-naivasha',title:"Hell’s Gate National Park & Lake Naivasha Boat Ride",date:'13 February 2027',location:'Hell’s Gate National Park and Lake Naivasha',description:'A programme excursion featuring a visit to Hell’s Gate National Park and a boat ride on Lake Naivasha.'},
+  {id:'third-edition-peace-concert',title:'Third Edition Peace Concert',date:'24 April 2027',location:'Nyandarua, Kenya',description:'The third edition of the Inspired Music Centre Peace Concert, bringing people together through music and the message of peaceful coexistence and national unity.'},
+  {id:'podcast-interaction-fans',title:'Podcast Interaction with Fans',date:'15 May 2027',location:'To be confirmed',description:'A podcast interaction session bringing Inspired Music Centre and its fans together for conversation and engagement.'},
+  {id:'thompson-falls-lalanasi-fun-day',title:'Thompson Falls & Lalanasi Launch Fun Day',date:'17 July 2027',location:'Thompson Falls and Lalanasi',description:'A launch fun day and outing listed in the Inspired Music Centre 2027 programme.'},
+  {id:'karaoke',title:'Karaoke',date:'21 August 2027',location:'To be confirmed',description:'An opportunity to enjoy music, singing and fellowship through the Inspired Music Centre karaoke programme.'},
+  {id:'end-year-party-fun-day',title:'End-Year Party & Fun Day',date:'20 October 2027',location:'To be confirmed',description:'An end-of-year celebration and fun day for members of the Inspired Music Centre community.'},
+  {id:'african-cultural-concert',title:'The African Cultural Concert',date:'20 November 2027',location:'To be confirmed',description:'A concert celebrating African culture and creative expression through music and the arts.'}
+];
+const eventList=document.getElementById('imc-2027-event-list');
+if(eventList) eventList.innerHTML=IMC_2027_EVENTS.map((ev,i)=>`<article class="card cbody"><span class="badge">2027 Programme</span><h3 style="margin:10px 0">${esc(ev.title)}</h3><div class="ev-meta"><span>${esc(ev.date)}</span><span>${esc(ev.location)}</span></div><p>${esc(ev.description)}</p><a class="btn btn-p" href="#/events?event=${encodeURIComponent(ev.id)}">View Details</a></article>`).join('');
+function renderIMCEventDetail(){
+  const params=new URLSearchParams(location.hash.split('?')[1]||'');
+  const eventId=params.get('event');
+  const list=document.getElementById('events-list-view');
+  const detail=document.getElementById('event-detail-view');
+  if(!list||!detail)return;
+  const ev=IMC_2027_EVENTS.find(item=>item.id===eventId);
+  if(!ev){list.style.display='block';detail.style.display='none';return;}
+  list.style.display='none';detail.style.display='block';
+  detail.innerHTML=`<a class="btn btn-g" href="#/events">← All Events</a><article class="card cbody" style="margin-top:20px;padding:clamp(22px,4vw,40px)"><div class="kicker">Inspired Music Centre · 2027 Event</div><h1 style="margin:8px 0 18px">${esc(ev.title)}</h1><div class="ev-meta"><span><strong>Date:</strong> ${esc(ev.date)}</span><span><strong>Location:</strong> ${esc(ev.location)}</span></div><h2 style="margin-top:28px">About this event</h2><p class="lead" style="max-width:760px">${esc(ev.description)}</p><div class="banner" style="margin-top:24px"><strong>Further details to be announced</strong><br>Programme, exact venue, participation or booking arrangements, and contact information will be added when confirmed by Inspired Music Centre.</div><div class="cta" style="margin-top:24px"><a class="btn btn-p" href="#/contact">Contact Inspired Music Centre</a><a class="btn btn-g" href="#/events">Back to 2027 Events</a></div></article>`;
+}
 document.getElementById('become').innerHTML = `<div class="coming" style="max-width:640px"><div class="kicker">Creators</div><h1>Become a Creator</h1><p class="lead">Register with email and password, then complete your profile, add products, and wait for approval before publishing.</p><p class="sub">You will only see and edit your own listings. Sales and payouts are not live until payments are connected.</p><a class="btn btn-p" href="#/signup?role=creator">Create a creator account</a> <a class="btn btn-g" href="#/signin">Sign in</a></div>`;
 document.getElementById('about').innerHTML = `<div class="about-split"><div><h1>INSPIRED MUSIC CENTRE</h1><p class="place">Njoro, Kenya</p><p class="lead" style="max-width:none">We nurture talent and connect people through music, media, education, and a marketplace for independent creators.</p><p class="motto-line">Discover. Learn. Create. Inspire.</p><div class="cta"><a class="btn btn-p" href="#/imc">Visit IMC</a><a class="btn btn-g" href="#/imc-services">Our Services</a></div></div><img src="./studio-recording.png" alt="Recording at Inspired Music Centre in Njoro"></div><div class="wrap" style="max-width:1100px;margin:8px auto 32px;padding:0"><h2>About IMC gallery</h2><p class="sub">Our building and murals belong here — not as items for sale.</p><div class="grid3">${IMC_GALLERY.map(g=>`<article class="card"><img class="cover" src="${g.img}" alt="${g.alt}"><div class="cbody"><h3>${g.alt}</h3></div></article>`).join('')}</div></div>`;
 document.getElementById('help').innerHTML = `<div class="coming" style="max-width:720px"><div class="kicker">Help Centre</div><h1>How can we help?</h1><p class="lead">For bookings, merch, and studio enquiries, call or send Pochi la Biashara to <a href="tel:0181185334">0181185334</a>.</p><p class="sub">Concert tickets: use the Events page, then pay via Pochi and tell us the name you used. Creator publishing waits on admin approval — you can save drafts after you sign up.</p><a class="btn btn-p" href="#/contact">Contact</a></div>`;
@@ -1084,11 +1072,12 @@ const IMC_AUDIO = [
   {id:'jingle', name:'Jingle Production', cat:'music', img:'./studio.jpeg', alt:'Inspired Music Centre studio used for jingle production', short:'Original, memorable jingles for businesses, brands, organisations, and promotional campaigns.', long:'We create original, memorable jingles for businesses, brands, organizations, and promotional campaigns. Our productions help brands communicate their messages through music and sound.'},
   {id:'advert', name:'Advert Recording & Production', cat:'services', img:'./article-hands.png', alt:'Hands preparing advertising copy for audio production', short:'Professional audio for radio commercials, promotional advertisements, and marketing campaigns.', long:'We provide professional audio recording and production for radio commercials, promotional advertisements, business announcements, and marketing campaigns.'},
   {id:'live', name:'Live Studio Recording', cat:'music', img:'./studio-recording.png', alt:'Focused recording studio session at Inspired Music Centre', short:'Capture authentic performances in our recording studio in Njoro.', long:'Capture authentic musical performances in our recording studio. Our services support artists, vocalists, instrumentalists, groups, and other performers who want to record their music.'},
-  {id:'mobile', name:'Mobile Studio Recording', cat:'services', img:'./mobile-studio-recording.png', alt:'Portable mobile studio recording setup with microphone, laptop, audio interface, and headphones', short:'We bring recording services to your preferred location.', long:'We bring recording services to your preferred location. This is suitable for live performances, choirs, music groups, events, and other projects requiring on-location audio recording.'},
-  {id:'hire', name:'Sound System Hire', cat:'events', img:'./sound-system-hire.jpg', alt:'Sound system hire equipment available for events and functions', short:'Sound system rental for events and functions. Ask us about availability and a quotation.', long:'We provide sound system rental services for events and functions. Request equipment availability, hire rates, and quotations based on your event requirements. We do not list fixed prices here.'},
+  {id:'mobile', name:'Mobile Studio Recording', cat:'services', img:'./building-storefront.png', alt:'Inspired Music Centre storefront for on-location recording enquiries', short:'We bring recording services to your preferred location.', long:'We bring recording services to your preferred location. This is suitable for live performances, choirs, music groups, events, and other projects requiring on-location audio recording.'},
+  {id:'hire', name:'Sound System Hire', cat:'events', img:'./peace-concert.jpeg', alt:'Concert setting representing sound system hire', short:'Sound system rental for events and functions. Ask us about availability and a quotation.', long:'We provide sound system rental services for events and functions. Request equipment availability, hire rates, and quotations based on your event requirements. We do not list fixed prices here.'},
+  {id:'event', name:'Event Sound Services', cat:'events', img:'./building-corridor.png', alt:'Music Centre corridor as a welcome to event sound services', short:'Sound support for concerts, weddings, conferences, churches, and corporate gatherings.', long:'We provide event sound support for concerts, weddings, conferences, church events, corporate functions, and other gatherings. Enquire about sound setup, equipment, and technical support.'},
   {id:'lessons', name:'Music Lessons', cat:'courses', img:'./student-violin.png', alt:'Student practising violin at Inspired Music Centre', short:'Instrument and voice lessons at Inspired Music Centre in Njoro.', long:'Book music lessons at Inspired Music Centre. Tell us the instrument, age group, and preferred days. Availability is confirmed by our tutors.'},
-  {id:'photo', name:'Photography', cat:'photo', img:'./photography.jpg', alt:'Inspired Music Centre photographer capturing an event', short:'Portraits, events, and studio photography for IMC clients.', long:'Request photography for portraits, recitals, events, or studio sessions. Preferred dates are requests until our team confirms.'},
-  {id:'video', name:'Videography', cat:'services', img:'./videography.jpg', alt:'Event filming enquiry at Inspired Music Centre', short:'Performance and event videography with IMC coordination.', long:'Request videography for performances, recitals, and events. Share your preferred date and location; we confirm crew availability separately.'}
+  {id:'photo', name:'Photography', cat:'photo', img:'./article-hands.png', alt:'Photography session enquiry at Inspired Music Centre', short:'Portraits, events, and studio photography for IMC clients.', long:'Request photography for portraits, recitals, events, or studio sessions. Preferred dates are requests until our team confirms.'},
+  {id:'video', name:'Videography', cat:'services', img:'./peace-concert.jpeg', alt:'Event filming enquiry for Inspired Music Centre', short:'Performance and event videography with IMC coordination.', long:'Request videography for performances, recitals, and events. Share your preferred date and location; we confirm crew availability separately.'}
 ];
 function audioCard(s){
   return `<article class="card">
@@ -1971,12 +1960,6 @@ function renderReviewsPage(){
   </div>`;
 
   const f=document.getElementById('revForm');
-  // Preselect the service or event when a visitor follows a targeted review link.
-  const requestedTarget = new URLSearchParams((location.hash.split('?')[1] || '')).get('target');
-  const targetSelect = document.getElementById('rvTarget');
-  if(requestedTarget && Array.from(targetSelect.options).some(o => o.value === requestedTarget)){
-    targetSelect.value = requestedTarget;
-  }
 
   f.onsubmit=async e=>{
     e.preventDefault();
@@ -3084,6 +3067,7 @@ if(path==='/signup' || path==='/become-a-creator'){
   if(id==='creators') renderCreatorsDirectory();
   if(id==='explore') renderExplore();
   if(id==='home') renderHomeReviews();
+  if(id==='events') renderIMCEventDetail();
   document.getElementById('mobileMenu').style.display='none';
   renderAuth();
   window.scrollTo(0,0);
